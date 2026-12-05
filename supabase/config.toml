@@ -1,0 +1,2 @@
+# 在 Lovable Cloud 中由平台自動設定；自行部署時請改成自己的專案識別值。
+project_id = "your-project-id"
