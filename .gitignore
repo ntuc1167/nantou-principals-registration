@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+dist/
+.output/
+.nitro/
+.vercel/
+*.log
+.DS_Store
