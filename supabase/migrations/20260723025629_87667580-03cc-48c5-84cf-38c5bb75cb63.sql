@@ -1,0 +1,1 @@
+CREATE POLICY "invitations public delete" ON public.room_invitations FOR DELETE USING (true);

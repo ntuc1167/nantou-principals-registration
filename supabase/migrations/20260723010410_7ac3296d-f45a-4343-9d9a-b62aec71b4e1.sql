@@ -1,0 +1,1 @@
+CREATE POLICY "directory public insert self add" ON public.directory_members FOR INSERT TO anon, authenticated WITH CHECK (source = 'self_add');

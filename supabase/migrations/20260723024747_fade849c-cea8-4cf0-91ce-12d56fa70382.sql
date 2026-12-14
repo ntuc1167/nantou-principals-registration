@@ -1,0 +1,1 @@
+ALTER SEQUENCE public.room_no_seq MAXVALUE 1120;

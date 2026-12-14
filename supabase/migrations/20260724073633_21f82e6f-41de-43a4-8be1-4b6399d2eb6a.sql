@@ -1,0 +1,1 @@
+ALTER TABLE public.directory_members ALTER COLUMN phone TYPE text; ALTER TABLE public.registrations ALTER COLUMN phone TYPE text;

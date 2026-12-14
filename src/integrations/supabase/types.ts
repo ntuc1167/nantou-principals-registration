@@ -10,189 +10,465 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
-      activities: {
+      admin_credentials: {
         Row: {
-          code: string
-          created_at: string
-          description: string | null
-          id: string
-          is_active: boolean
-          name: string
-          needs_bike_info: boolean
-          needs_water_declaration: boolean
-          quota: number | null
-          sort_order: number
+          failed_attempts: number
+          id: number
+          locked_until: string | null
+          password_hash: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
-          code: string
-          created_at?: string
-          description?: string | null
-          id?: string
-          is_active?: boolean
-          name: string
-          needs_bike_info?: boolean
-          needs_water_declaration?: boolean
-          quota?: number | null
-          sort_order?: number
+          failed_attempts?: number
+          id?: number
+          locked_until?: string | null
+          password_hash: string
           updated_at?: string
         }
         Update: {
-          code?: string
-          created_at?: string
-          description?: string | null
-          id?: string
-          is_active?: boolean
-          name?: string
-          needs_bike_info?: boolean
-          needs_water_declaration?: boolean
-          quota?: number | null
-          sort_order?: number
+          failed_attempts?: number
+          id?: number
+          locked_until?: string | null
+          password_hash?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      admin_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          token: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          token?: string
         }
         Relationships: []
       }
       directory_members: {
         Row: {
+          active: boolean
           category: string
           created_at: string
+          directory_town: string | null
+          email: string | null
+          gender: string | null
           id: string
+          level: string
+          locked_org: boolean
           name: string
-          tax_id: string | null
-          town: string | null
-          unit: string
+          organization: string
+          phone: string | null
+          source: string
+          title: string
+          township: string
+          updated_at: string
         }
-        ComputedFields: never
         Insert: {
+          active?: boolean
           category: string
           created_at?: string
+          directory_town?: string | null
+          email?: string | null
+          gender?: string | null
           id?: string
-          name: string
-          tax_id?: string | null
-          town?: string | null
-          unit: string
+          level: string
+          locked_org?: boolean
+          name?: string
+          organization: string
+          phone?: string | null
+          source: string
+          title?: string
+          township: string
+          updated_at?: string
         }
         Update: {
+          active?: boolean
           category?: string
           created_at?: string
+          directory_town?: string | null
+          email?: string | null
+          gender?: string | null
           id?: string
+          level?: string
+          locked_org?: boolean
           name?: string
-          tax_id?: string | null
-          town?: string | null
-          unit?: string
+          organization?: string
+          phone?: string | null
+          source?: string
+          title?: string
+          township?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      event_settings: {
+        Row: {
+          academic_term: string | null
+          address: string | null
+          contact_email: string | null
+          contact_mobile: string | null
+          contact_name: string | null
+          contact_tel: string | null
+          contact_unit: string | null
+          coorganizer: string | null
+          created_at: string
+          deadline: string | null
+          event_date_text: string | null
+          event_title: string
+          executor: string | null
+          id: string
+          organizer: string | null
+          registration_open: boolean
+          updated_at: string
+          venue: string | null
+        }
+        Insert: {
+          academic_term?: string | null
+          address?: string | null
+          contact_email?: string | null
+          contact_mobile?: string | null
+          contact_name?: string | null
+          contact_tel?: string | null
+          contact_unit?: string | null
+          coorganizer?: string | null
+          created_at?: string
+          deadline?: string | null
+          event_date_text?: string | null
+          event_title: string
+          executor?: string | null
+          id?: string
+          organizer?: string | null
+          registration_open?: boolean
+          updated_at?: string
+          venue?: string | null
+        }
+        Update: {
+          academic_term?: string | null
+          address?: string | null
+          contact_email?: string | null
+          contact_mobile?: string | null
+          contact_name?: string | null
+          contact_tel?: string | null
+          contact_unit?: string | null
+          coorganizer?: string | null
+          created_at?: string
+          deadline?: string | null
+          event_date_text?: string | null
+          event_title?: string
+          executor?: string | null
+          id?: string
+          organizer?: string | null
+          registration_open?: boolean
+          updated_at?: string
+          venue?: string | null
+        }
+        Relationships: []
+      }
+      registration_drafts: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          owner_user_id: string
+          payload: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          owner_user_id: string
+          payload: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          owner_user_id?: string
+          payload?: Json
+          updated_at?: string
         }
         Relationships: []
       }
       registrations: {
         Row: {
-          activity_code: string
-          activity_name: string
-          category: string
           created_at: string
-          height_cm: number | null
+          gender: string
           id: string
-          name: string
-          need_ebike: boolean
-          person_key: string
-          phone: string | null
-          plate: string | null
-          source: string
-          tax_id: string | null
-          town: string | null
-          unit: string
+          meal: string
+          member_id: string
+          note: string | null
+          phone: string
+          stay_mode: string
           updated_at: string
-          water_declared: boolean
         }
-        ComputedFields: never
         Insert: {
-          activity_code: string
-          activity_name: string
-          category: string
           created_at?: string
-          height_cm?: number | null
+          gender: string
           id?: string
-          name: string
-          need_ebike?: boolean
-          person_key: string
-          phone?: string | null
-          plate?: string | null
-          source?: string
-          tax_id?: string | null
-          town?: string | null
-          unit: string
+          meal: string
+          member_id: string
+          note?: string | null
+          phone: string
+          stay_mode: string
           updated_at?: string
-          water_declared?: boolean
         }
         Update: {
-          activity_code?: string
-          activity_name?: string
-          category?: string
           created_at?: string
-          height_cm?: number | null
+          gender?: string
           id?: string
-          name?: string
-          need_ebike?: boolean
-          person_key?: string
-          phone?: string | null
-          plate?: string | null
-          source?: string
-          tax_id?: string | null
-          town?: string | null
-          unit?: string
+          meal?: string
+          member_id?: string
+          note?: string | null
+          phone?: string
+          stay_mode?: string
           updated_at?: string
-          water_declared?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "registrations_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: true
+            referencedRelation: "directory_members"
+            referencedColumns: ["id"]
+          },
+        ]
       }
-      settings: {
+      room_assignments: {
         Row: {
-          admin_password_hash: string | null
-          announcement: string | null
-          close_at: string | null
-          contact_info: string
-          id: number
-          is_open: boolean
-          updated_at: string
+          active: boolean
+          created_at: string
+          cross_gender: boolean
+          cross_note: string | null
+          id: string
+          member_a_id: string
+          member_b_id: string
+          released_at: string | null
+          released_by: string | null
+          room_no: number | null
+          source: string
         }
-        ComputedFields: never
         Insert: {
-          admin_password_hash?: string | null
-          announcement?: string | null
-          close_at?: string | null
-          contact_info?: string
-          id?: number
-          is_open?: boolean
-          updated_at?: string
+          active?: boolean
+          created_at?: string
+          cross_gender?: boolean
+          cross_note?: string | null
+          id?: string
+          member_a_id: string
+          member_b_id: string
+          released_at?: string | null
+          released_by?: string | null
+          room_no?: number | null
+          source: string
         }
         Update: {
-          admin_password_hash?: string | null
-          announcement?: string | null
-          close_at?: string | null
-          contact_info?: string
-          id?: number
-          is_open?: boolean
-          updated_at?: string
+          active?: boolean
+          created_at?: string
+          cross_gender?: boolean
+          cross_note?: string | null
+          id?: string
+          member_a_id?: string
+          member_b_id?: string
+          released_at?: string | null
+          released_by?: string | null
+          room_no?: number | null
+          source?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "room_assignments_member_a_id_fkey"
+            columns: ["member_a_id"]
+            isOneToOne: false
+            referencedRelation: "directory_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "room_assignments_member_b_id_fkey"
+            columns: ["member_b_id"]
+            isOneToOne: false
+            referencedRelation: "directory_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      room_invitations: {
+        Row: {
+          accept_cross_note: string | null
+          cancel_reason: string | null
+          created_at: string
+          cross_gender: boolean
+          expires_at: string | null
+          id: string
+          inviter_cross_note: string | null
+          inviter_member_id: string
+          responded_at: string | null
+          status: string
+          target_member_id: string
+          target_registered_at_create: boolean
+        }
+        Insert: {
+          accept_cross_note?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          cross_gender?: boolean
+          expires_at?: string | null
+          id?: string
+          inviter_cross_note?: string | null
+          inviter_member_id: string
+          responded_at?: string | null
+          status: string
+          target_member_id: string
+          target_registered_at_create?: boolean
+        }
+        Update: {
+          accept_cross_note?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          cross_gender?: boolean
+          expires_at?: string | null
+          id?: string
+          inviter_cross_note?: string | null
+          inviter_member_id?: string
+          responded_at?: string | null
+          status?: string
+          target_member_id?: string
+          target_registered_at_create?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_invitations_inviter_member_id_fkey"
+            columns: ["inviter_member_id"]
+            isOneToOne: false
+            referencedRelation: "directory_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "room_invitations_target_member_id_fkey"
+            columns: ["target_member_id"]
+            isOneToOne: false
+            referencedRelation: "directory_members"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      public_activity_counts: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          activity_code: string
-          registered: number
-        }[]
+      _accept_invitation_core: {
+        Args: { p_cross_note: string; p_iv_id: string }
+        Returns: Json
       }
-      verify_admin_password: { Args: { _password: string }; Returns: boolean }
+      admin_cancel_invitation: {
+        Args: { admin_token: string; p_iv_id: string }
+        Returns: Json
+      }
+      admin_commit_auto_pairing: {
+        Args: { admin_token: string; pairs: Json }
+        Returns: Json
+      }
+      admin_create_invitation: {
+        Args: {
+          admin_token: string
+          cross_gender: boolean
+          cross_note: string
+          p_inviter_member_id: string
+          p_target_member_id: string
+        }
+        Returns: Json
+      }
+      admin_delete_invitation: {
+        Args: { admin_token: string; p_iv_id: string }
+        Returns: Json
+      }
+      admin_delete_registration: {
+        Args: { admin_token: string; p_member_id: string; p_reg_id: string }
+        Returns: Json
+      }
+      admin_import_directory: {
+        Args: {
+          admin_token: string
+          p_dry_run?: boolean
+          replace_mode?: boolean
+          rows: Json
+        }
+        Returns: Json
+      }
+      admin_list_invitations: { Args: { admin_token: string }; Returns: Json }
+      admin_login: { Args: { pw: string }; Returns: Json }
+      admin_preview_auto_pairing: {
+        Args: { admin_token: string; strategy: string }
+        Returns: Json
+      }
+      admin_save_deadline: {
+        Args: { admin_token: string; new_deadline: string }
+        Returns: Json
+      }
+      admin_toggle_registration_open: {
+        Args: { admin_token: string }
+        Returns: Json
+      }
+      cancel_room_invitation: {
+        Args: { caller_phone: string; p_iv_id: string }
+        Returns: Json
+      }
+      delete_own_registration: {
+        Args: { p_member_id: string; phone: string }
+        Returns: Json
+      }
+      get_invitation_notice: { Args: { p_member_id: string }; Returns: Json }
+      get_my_invitations: {
+        Args: { p_name: string; p_phone: string }
+        Returns: Json
+      }
+      get_pending_invitations_for_member: {
+        Args: { p_member_id: string }
+        Returns: Json
+      }
+      is_admin_session_valid: { Args: { token: string }; Returns: boolean }
+      respond_room_invitation: {
+        Args: {
+          action: string
+          caller_phone: string
+          cross_note?: string
+          p_iv_id: string
+        }
+        Returns: Json
+      }
+      submit_registration: {
+        Args: {
+          cross_consent?: boolean
+          cross_note?: string
+          email: string
+          gender: string
+          meal: string
+          name: string
+          p_accept_invitation_id?: string
+          p_declared_cross?: boolean
+          p_invite_target_id?: string
+          p_member_id: string
+          p_reject_invitation_ids?: string[]
+          phone: string
+          stay_mode: string
+          title: string
+        }
+        Returns: Json
+      }
+      verify_admin_password: { Args: { pw: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
@@ -211,12 +487,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -240,11 +516,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -265,11 +541,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -290,11 +566,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -307,11 +583,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never) = never,
+    : never = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }

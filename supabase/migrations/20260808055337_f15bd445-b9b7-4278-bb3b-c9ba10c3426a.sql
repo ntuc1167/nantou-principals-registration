@@ -1,1 +1,0 @@
-ALTER TABLE public.registrations DROP COLUMN IF EXISTS note;

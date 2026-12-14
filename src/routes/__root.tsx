@@ -6,7 +6,6 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -35,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
+function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -78,31 +77,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "115年南投縣校長會議第二天分組活動報名系統" },
-      {
-        name: "description",
-        content: "115年南投縣校長會議第二天（9月4日）分組活動線上報名：確認身分、選擇分組、填寫車牌，即時查看名額。",
-      },
-      { name: "author", content: "南投縣政府" },
+      { title: "南投縣 115 學年度第一學期校長會議報名頁" },
+      { name: "description", content: "南投縣 115 學年度第一學期校長會議 — 健康友善．熱忱共學。" },
+      { name: "author", content: "Lovable" },
+      { property: "og:title", content: "南投縣 115 學年度第一學期校長會議報名頁" },
+      { property: "og:description", content: "南投縣 115 學年度第一學期校長會議 — 健康友善．熱忱共學。" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:title", content: "115年南投縣校長會議第二天分組活動報名系統" },
-      { name: "twitter:title", content: "115年南投縣校長會議第二天分組活動報名系統" },
-      { property: "og:description", content: "115年南投縣校長會議第二天（9月4日）分組活動線上報名：確認身分、選擇分組、填寫車牌，即時查看名額。" },
-      { name: "twitter:description", content: "115年南投縣校長會議第二天（9月4日）分組活動線上報名：確認身分、選擇分組、填寫車牌，即時查看名額。" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23173834ecf8edb575a71e98990cc671/id-preview-2d99ac44--7729752b-b432-47af-a21b-fc2ecca8b29a.lovable.app-1786170368667.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23173834ecf8edb575a71e98990cc671/id-preview-2d99ac44--7729752b-b432-47af-a21b-fc2ecca8b29a.lovable.app-1786170368667.png" },
+      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "南投縣 115 學年度第一學期校長會議報名頁" },
+      { name: "twitter:description", content: "南投縣 115 學年度第一學期校長會議 — 健康友善．熱忱共學。" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/5eed006b-8232-49ae-96af-310d8bebe8a3" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/5eed006b-8232-49ae-96af-310d8bebe8a3" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap",
       },
     ],
   }),
