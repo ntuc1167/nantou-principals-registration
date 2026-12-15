@@ -13,7 +13,7 @@ ALTER TABLE public.admin_credentials ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "service only" ON public.admin_credentials FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 INSERT INTO public.admin_credentials (id, password_hash)
-VALUES (1, crypt('0823', gen_salt('bf', 10)))
+VALUES (1, crypt('CHANGE_ME_ADMIN_PASSWORD', gen_salt('bf', 10)))
 ON CONFLICT (id) DO UPDATE SET password_hash = EXCLUDED.password_hash, updated_at = now();
 
 CREATE OR REPLACE FUNCTION public.verify_admin_password(pw text)
