@@ -20,7 +20,7 @@ BEGIN
 END;
 $$;
 
--- Reset the shared admin password to plain "0823"
-UPDATE public.admin_credentials SET password_hash = '0823' WHERE id = 1;
+-- Reset the shared admin password to plain "CHANGE_ME_ADMIN_PASSWORD"
+UPDATE public.admin_credentials SET password_hash = 'CHANGE_ME_ADMIN_PASSWORD' WHERE id = 1;
 INSERT INTO public.admin_credentials (id, password_hash)
-  SELECT 1, '0823' WHERE NOT EXISTS (SELECT 1 FROM public.admin_credentials WHERE id = 1);
+  SELECT 1, 'CHANGE_ME_ADMIN_PASSWORD' WHERE NOT EXISTS (SELECT 1 FROM public.admin_credentials WHERE id = 1);
