@@ -18,7 +18,7 @@
 - 交易更新 `registrations.stay_mode`
 
 ### 階段 3：後台
-- 固定 admin 帳號（`VITE_ADMIN_EMAIL` + Supabase Auth 密碼 0823）
+- 固定 admin 帳號（`VITE_ADMIN_EMAIL` + Supabase Auth 密碼 CHANGE_ME_ADMIN_PASSWORD）
 - 只顯示「管理密碼」欄位的登入 Modal
 - app_metadata.role='admin' + RLS 授權
 - 統計、報名列表、通訊錄管理、活動設定、截止時間、報名開關、CSV 匯出、SheetJS 重新匯入
